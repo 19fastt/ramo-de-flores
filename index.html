@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Unas flores para ti</title>
-<meta name="description" content="Un ramo de flores dibujado pétalo por pétalo con código, con una dedicatoria para ti.">
+<meta name="description" content="Un ramo de flores dibujado pétalo por pétalo con código.">
 <meta property="og:title" content="Unas flores para ti">
 <meta property="og:description" content="Un ramo dibujado pétalo por pétalo con código. Ábrelo.">
 <meta property="og:type" content="website">
@@ -13,129 +13,39 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d7263d'/%3E%3Cpath d='M16 13c3-1 5 3 1 5s-7-2-3-6 9 0 8 6' fill='none' stroke='%23f7a1b5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE ocasión tierna: pocos tonos, detalle fino, aire
-   IDEA un ramo de florería envuelto en papel kraft, con su tarjeta escrita a mano
-   PICTURE el ramo en SVG, grande, que se arma al abrir: papel, tallos, hojas, flores, lazo
-   COLOUR rosa pálido de día / verde hoja de noche; rojos y rosas de rosa, kraft y cinta carmín
-   TYPE Fraunces para títulos y texto + Caveat para la letra de la tarjeta
-   LAYOUT PC: ramo a la izquierda, título y tarjeta a la derecha; celular: título, ramo, tarjeta */
-:root{color-scheme:light;--bg:#f8e1e5;--bg2:#f2cfd6;--ink:#3b1a22;--soft:#764652;--accent:#b3122e;--on:#ffffff;--field:#fff7f8;--line:#a8697a;--halo:#fcecef;--shadow:59,26,34}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f2219;--bg2:#15301f;--ink:#f6e7ea;--soft:#b6cdbf;--accent:#ff8fa3;--on:#2a0a12;--field:#132a1d;--line:#6e9e84;--halo:#173526;--shadow:0,0,0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2219;--bg2:#15301f;--ink:#f6e7ea;--soft:#b6cdbf;--accent:#ff8fa3;--on:#2a0a12;--field:#132a1d;--line:#6e9e84;--halo:#173526;--shadow:0,0,0}}
+/* Solo el ramo, a pantalla completa. Se arma al abrir; tocarlo lo vuelve a armar.
+   Fondo rosa pálido de día, verde hoja de noche. Dedicatoria opcional con ?para=&de=&msg= */
+:root{color-scheme:light;--bg:#f8e1e5;--ink:#3b1a22;--halo:#fcecef;--accent:#b3122e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2219;--ink:#f6e7ea;--halo:#173526;--accent:#ff8fa3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2219;--ink:#f6e7ea;--halo:#173526;--accent:#ff8fa3}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fraunces",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.stage{max-width:1240px;margin:0 auto;display:grid;grid-template-areas:"head" "fig" "card";padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:44px}
-.head{grid-area:head}
-h1{margin:0;font-size:clamp(34px,7.5vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
-.sub{margin:10px 0 0;color:var(--soft);font-size:16px;max-width:36ch}
-.fig{grid-area:fig;position:relative;height:clamp(340px,58svh,560px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.card{grid-area:card;display:flex;flex-direction:column;align-items:center;margin-top:-22px}
-.tag{position:relative;width:min(100%,420px);margin:0;background:#fffaf6;color:#3b1a22;border-radius:4px;padding:40px 28px 22px;box-shadow:0 1px 1px rgba(var(--shadow),.1),0 14px 28px -18px rgba(var(--shadow),.6);transform:rotate(-2deg)}
-.tag::before{content:"";position:absolute;top:14px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px #e8d3bd}
-.tag::after{content:"";position:absolute;top:-34px;left:50%;width:2px;height:54px;margin-left:-1px;border-radius:2px;background:#a77b4f;transform:rotate(6deg);transform-origin:bottom}
-.msg{margin:0;font:500 clamp(26px,3.2vw,31px)/1.18 "Caveat",cursive;overflow-wrap:anywhere}
-.firma{margin:14px 0 0;text-align:right;font:600 28px/1.2 "Caveat",cursive;color:#b3122e;overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 16px/1.1 "Fraunces",Georgia,serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .12s ease-out,background-color .16s ease-out}
-.btn:active{transform:scale(.97)}
-.main{background:var(--accent);color:var(--on);border:0}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-@media (hover:hover){.main:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ghost:hover{background:var(--field)}}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.again{margin-top:24px}
-@media (min-width:860px){
-.stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"fig head" "fig card";column-gap:clamp(24px,4vw,64px);align-content:center;min-height:min(100svh,880px)}
-.head{align-self:end;padding-bottom:36px}
-.fig{height:min(84svh,700px);align-self:center}
-.card{align-self:start;align-items:flex-start;margin-top:0;padding-top:30px}
-}
-.band{background:var(--bg2);padding-block:clamp(36px,6vw,72px)}
-.inner{max-width:1240px;margin:0 auto;display:grid;gap:28px}
-@media (min-width:860px){.inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}}
-h2{margin:0 0 12px;font-size:clamp(28px,4vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
-.intro p{margin:0 0 12px;max-width:60ch}
-.ej{display:block;padding:12px 14px;border-radius:10px;background:var(--field);border:1px solid var(--line);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.note{color:var(--soft);font-size:15px;margin-top:12px!important}
-.panel{background:var(--field);border:1px solid color-mix(in srgb,var(--line) 45%,transparent);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:16px;margin:0}
-.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.fld{display:grid;gap:6px}
-label{font-weight:600;font-size:16px}
-.opt{font-weight:400;color:var(--soft)}
-input,textarea{width:100%;font:16px/1.4 "Fraunces",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-textarea{resize:vertical}
-::placeholder{color:var(--soft);opacity:1}
-#f-link{background:var(--field);text-overflow:ellipsis}
-.count{justify-self:end;font-size:13px;color:var(--soft)}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.status{margin:0;min-height:1.5em;color:var(--soft);font-size:15px}
-.foot{color:var(--soft);font-size:15px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
-.foot p{max-width:1240px;margin:0 auto}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+svg{flex:0 1 auto;width:min(100%,680px);aspect-ratio:400/540;height:auto;min-height:0;cursor:pointer;touch-action:manipulation}
+.ded{flex:none;margin:0;max-width:30ch;text-align:center;font:500 clamp(22px,4.6vw,30px)/1.2 "Caveat",cursive;overflow-wrap:anywhere}
+.ded b{font-weight:600;color:var(--accent)}
 .st{fill:none;stroke:#3f7d4a;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1}
 .bl,.pa{transform-box:view-box;transform-origin:0 0}
 .play .pa{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 .play .st{animation:grow 1.1s cubic-bezier(.3,.6,.2,1) both;animation-delay:var(--d,0s)}
 .play .bl{animation:bloom 1s cubic-bezier(.2,.8,.25,1.12) both;animation-delay:var(--d,0s)}
-.play .tag{animation:drop .9s cubic-bezier(.2,.8,.2,1) 2.5s both}
+.play .ded{animation:fade .9s ease-out 2.6s both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes grow{from{stroke-dashoffset:1}}
 @keyframes bloom{from{opacity:0;transform:scale(.35) rotate(-28deg)}}
-@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}
-@media (prefers-reduced-motion:reduce){.play .pa,.play .st,.play .bl,.play .tag{animation:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.play .pa,.play .st,.play .bl,.play .ded{animation:none}}
 </style>
 </head>
 <body>
-<main class="stage pad play">
-  <header class="head">
-    <h1 id="h1">Unas flores para ti</h1>
-    <p class="sub">No son fotos: cada pétalo está dibujado con código.</p>
-  </header>
-  <div class="fig">
-    <svg id="ramo" viewBox="0 0 400 540" role="img" aria-label="Un ramo de rosas, tulipanes, margaritas y eucalipto envuelto en papel kraft con un lazo rojo"></svg>
-    <noscript><p>Activa JavaScript para ver el ramo.</p></noscript>
-  </div>
-  <div class="card">
-    <div class="tag">
-      <p class="msg" id="t-msg">No encontré flores que duraran para siempre, así que te hice estas, pétalo por pétalo. Gracias por estar.</p>
-      <p class="firma" id="t-de">Con cariño</p>
-    </div>
-    <button class="btn ghost again" id="again" type="button">Volver a florecer</button>
-  </div>
+<main class="wrap play" id="wrap">
+  <svg id="ramo" viewBox="0 0 400 540" role="img" aria-label="Un ramo de rosas, tulipanes, margaritas y eucalipto envuelto en papel kraft con un lazo rojo"></svg>
+  <p class="ded" id="ded" hidden></p>
+  <noscript><p>Activa JavaScript para ver el ramo.</p></noscript>
 </main>
-
-<section class="band pad" id="armar">
-  <div class="inner">
-    <div class="intro">
-      <h2>Manda este ramo a alguien</h2>
-      <p>Escribe para quién es y quién lo manda. La dedicatoria viaja dentro del link: quien lo abra verá su nombre arriba y tu mensaje en la tarjeta.</p>
-      <p>¿Prefieres armarlo a mano? Agrega esto al final del link:</p>
-      <code class="ej">?para=Rosa&amp;de=Martín&amp;msg=Feliz cumpleaños</code>
-      <p class="note">Los espacios y las tildes funcionan tal cual; el navegador se encarga.</p>
-    </div>
-    <form class="panel" id="f" novalidate>
-      <div class="two">
-        <div class="fld"><label for="f-para">Para</label><input id="f-para" maxlength="40" autocomplete="off" placeholder="Rosa"></div>
-        <div class="fld"><label for="f-de">De</label><input id="f-de" maxlength="40" autocomplete="off" placeholder="Martín"></div>
-      </div>
-      <div class="fld">
-        <label for="f-msg">Mensaje <span class="opt">(opcional)</span></label>
-        <textarea id="f-msg" rows="3" maxlength="220" placeholder="Si lo dejas vacío, sale el mensaje de siempre."></textarea>
-        <span class="count" id="f-count">0/220</span>
-      </div>
-      <div class="fld"><label for="f-link">Tu link</label><input id="f-link" readonly></div>
-      <div class="acts">
-        <button class="btn main" id="f-copy" type="button">Copiar link</button>
-        <a class="btn ghost" id="f-open" href="./">Ver cómo queda</a>
-      </div>
-      <p class="status" id="f-status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-
-<footer class="foot pad"><p>Hecho a mano con HTML, CSS y SVG — ni una sola imagen.</p></footer>
 
 <script>
 {
@@ -229,43 +139,22 @@ $('#ramo').innerHTML=`<defs><radialGradient id="sheen" cx=".68" cy=".3" r=".75">
 <ellipse cx="200" cy="528" rx="60" ry="7" style="fill:var(--ink)" opacity=".12"/>
 ${back}${stems}${flowers}${front}${bow}`;
 
-/* ---- dedicatoria desde el link: ?para=&de=&msg= ---- */
+/* ---- dedicatoria opcional: solo aparece si el link trae ?para= / &de= / &msg= ---- */
 const q=new URLSearchParams(location.search);
 const clean=(v,n)=>(v||'').replace(/\s+/g,' ').trim().slice(0,n);
-const P={para:clean(q.get('para'),40),de:clean(q.get('de'),40),msg:clean(q.get('msg'),220)};
-const MSG=$('#t-msg').textContent;
-const paint=(p,d,m)=>{
-  $('#h1').textContent=p?`${p}, unas flores para ti`:'Unas flores para ti';
-  $('#t-msg').textContent=m||MSG;
-  $('#t-de').textContent=d?`Con cariño, ${d}`:'Con cariño';
-  document.title=p?`Flores para ${p}`:'Unas flores para ti';
-};
-paint(P.para,P.de,P.msg);
+const para=clean(q.get('para'),40),de=clean(q.get('de'),40),msg=clean(q.get('msg'),160);
+if(para||de||msg){
+  const ded=$('#ded'),add=(t,bold)=>{const el=document.createElement(bold?'b':'span');el.textContent=t;ded.append(el)};
+  if(para){add('Para ',0);add(para,1)}
+  if(msg){if(para)ded.append(document.createElement('br'));add(msg,0)}
+  if(de){if(para||msg)ded.append(document.createElement('br'));add('Con cariño, ',0);add(de,1)}
+  ded.hidden=false;
+  if(para)document.title=`Flores para ${para}`;
+}
 
-/* ---- armar un link nuevo ---- */
-const base=location.href.split(/[?#]/)[0];
-const fp=$('#f-para'),fd=$('#f-de'),fm=$('#f-msg'),fl=$('#f-link'),fo=$('#f-open');
-const build=()=>{
-  const p=clean(fp.value,40),d=clean(fd.value,40),m=clean(fm.value,220);
-  const u=new URLSearchParams();if(p)u.set('para',p);if(d)u.set('de',d);if(m)u.set('msg',m);
-  const s=u.toString(),link=base+(s?'?'+s:'');
-  fl.value=link;fo.href=link;$('#f-count').textContent=`${fm.value.length}/220`;
-  paint(p||P.para,d||P.de,m||P.msg);
-};
-[fp,fd,fm].forEach(el=>el.addEventListener('input',build));
-build();
-$('#f').addEventListener('submit',e=>e.preventDefault());
-const say=t=>{$('#f-status').textContent=t};
-$('#f-copy').addEventListener('click',async e=>{
-  const b=e.currentTarget;
-  try{await navigator.clipboard.writeText(fl.value);b.textContent='¡Copiado!';say('Listo: pégalo en WhatsApp, Instagram o donde quieras.');setTimeout(()=>{b.textContent='Copiar link'},2200)}
-  catch(err){fl.focus();fl.select();say('No pude copiarlo solo. Ya quedó seleccionado: cópialo con Ctrl+C o manteniéndolo presionado.')}
-});
-
-/* ---- volver a armar el ramo ---- */
-const stage=$('.stage');
-$('#again').addEventListener('click',()=>{stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play')});
-document.addEventListener('touchstart',()=>{},{passive:true});
+/* ---- tocar el ramo lo vuelve a armar ---- */
+const wrap=$('#wrap');
+$('#ramo').addEventListener('click',()=>{wrap.classList.remove('play');void wrap.offsetWidth;wrap.classList.add('play')});
 }
 </script>
 </body>
