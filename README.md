@@ -1,24 +1,13 @@
 # Ramo de flores en código
 
-Un ramo de rosas, tulipanes, margaritas y eucalipto dibujado solo con HTML, CSS y SVG — sin fotos ni imágenes. Al abrir el link aparece solo el ramo, a pantalla completa, y se arma solo: primero el papel, luego los tallos, las hojas y por último las flores y el lazo. Si lo tocas, se vuelve a armar.
+Ramos de flores dibujados solo con HTML, CSS y SVG — sin fotos ni imágenes. Al abrir el link aparece solo el ramo, sin texto. Se arma solo (primero el papel, luego el follaje, las flores y el lazo) y se puede arrastrar con el dedo o el mouse hacia arriba, abajo o a los lados. Doble clic lo devuelve al centro.
 
-**Link:** https://19fastt.github.io/ramo-de-flores/
+## Los dos ramos
 
-## Dedicatoria (opcional)
-
-Si quieres que debajo del ramo salga un nombre, agrégalo al final del link:
-
-```
-https://19fastt.github.io/ramo-de-flores/?para=Rosa&de=Martín
-```
-
-| Parámetro | Qué hace | Ejemplo |
-|---|---|---|
-| `para` | Sale "Para Rosa" debajo del ramo | `?para=Rosa` |
-| `de` | Sale "Con cariño, Martín" | `&de=Martín` |
-| `msg` | Una frase corta (hasta 160 letras) | `&msg=Feliz cumpleaños` |
-
-Sin nada de eso, solo se ve el ramo.
+| Ramo | Link |
+|---|---|
+| Girasoles, rosas naranjas y amarillas, alstroemerias, solidago y eucalipto, en papel kraft con cinta naranja | https://19fastt.github.io/ramo-de-flores/ |
+| Rosas rojas en papel blanco con cinta roja | https://19fastt.github.io/ramo-de-flores/?ramo=rosas |
 
 ## Verlo en tu compu
 
