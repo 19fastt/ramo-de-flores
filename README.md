@@ -1,13 +1,22 @@
 # Ramo de flores en código
 
-Ramos de flores dibujados solo con HTML, CSS y SVG — sin fotos ni imágenes. Al abrir el link aparece solo el ramo, sin texto. Se arma solo (primero el papel, luego el follaje, las flores y el lazo) y se puede arrastrar con el dedo o el mouse hacia arriba, abajo o a los lados. Doble clic lo devuelve al centro.
+Un ramo de 7 rosas en 3D dibujado solo con caracteres de código, sobre una cuadrícula de puntos. No usa fotos ni imágenes: cada rosa sale de una fórmula matemática y se dibuja con letras y números según la luz que le llega.
 
-## Los dos ramos
+Al abrir el link, los caracteres llegan desde todos lados y arman el ramo. Después:
+
+- Arrástralo con el dedo o el mouse para girarlo.
+- Tócalo para que los caracteres salgan volando; luego vuelven a su lugar.
+- Mira bien: caen 0 y 1 como pétalos, y un pulso azul sube por los tallos.
+
+El papel que envuelve el ramo está escrito con el código de la propia página.
+
+## Links
 
 | Ramo | Link |
 |---|---|
-| Girasoles, rosas naranjas y amarillas, alstroemerias, solidago y eucalipto, en papel kraft con cinta naranja | https://19fastt.github.io/ramo-de-flores/ |
-| Rosas rojas en papel blanco con cinta roja | https://19fastt.github.io/ramo-de-flores/?ramo=rosas |
+| Ramo 3D de rosas hecho de código | https://19fastt.github.io/ramo-de-flores/ |
+| Girasoles, rosas naranjas y amarillas, alstroemerias, solidago y eucalipto, en papel kraft | https://19fastt.github.io/ramo-de-flores/clasico.html |
+| Rosas rojas en papel blanco con cinta roja | https://19fastt.github.io/ramo-de-flores/clasico.html?ramo=rosas |
 
 ## Verlo en tu compu
 
