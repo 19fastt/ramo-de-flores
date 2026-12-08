@@ -31,19 +31,19 @@ const TAU=Math.PI*2;const PITCH0=.3,NK=-.44;
 
 /* ---------- partes: color base y caracteres de oscuro a claro ---------- */
 const PARTS=[
-  [[255,46,77],' .:;=+10X$@'],      /* 0 rosa roja   */
+  [[255,36,64],' .:;=+10X$@'],      /* 0 rosa roja   */
   [[244,244,250],' .:;=+10X$@'],    /* 1 rosa blanca */
   [[80,215,120],"':;+(){}%&#"],      /* 2 hojas       */
   [[205,212,232],null],             /* 3 papel: usa el código de la página */
-  [[61,123,255],'.-=+*#@'],         /* 4 cinta       */
+  [[90,155,255],'.-=+*#@'],         /* 4 cinta       */
   [[255,255,255],'*'],              /* 5 flor chica  */
   [[60,170,95],'|!|'],              /* 6 tallos      */
   [[110,165,255],'10'],             /* 7 pulso azul  */
-  [[36,104,64],"`.,:;"]             /* 8 follaje     */
+  [[52,145,88],"`.,:;"]             /* 8 follaje     */
 ];
 const LV=16,NP=PARTS.length;
 /* cada color va de casi negro a su tono puro, y en las luces se aclara un poco, como un pétalo con brillo */
-const PAL=[];PARTS.forEach(([c])=>{for(let l=0;l<LV;l++){const f=l/(LV-1),k=.16+.84*Math.min(1,f/.78),w=Math.max(0,(f-.78)/.22)*.45;PAL.push(`rgb(${c.map(v=>Math.round(v*k+(255-v*k)*w)).join(',')})`)}});
+const PAL=[];PARTS.forEach(([c])=>{for(let l=0;l<LV;l++){const f=l/(LV-1),k=.42+.58*Math.min(1,f/.62),w=Math.max(0,(f-.86)/.14)*.28;PAL.push(`rgb(${c.map(v=>Math.round(v*k+(255-v*k)*w)).join(',')})`)}});
 
 /* ---------- geometría ---------- */
 const A={x:[],y:[],z:[],nx:[],ny:[],nz:[],p:[],g:[],d:[],s:[],o:[],q:[],m:[]};let SH=1,OB=0,PQ=0,RM=0;
@@ -151,14 +151,14 @@ const render=t=>{
   for(const b of BK)b.length=0;for(const b of BG)b.length=0;roseCells.length=0;
   const pulseOn=!still&&t>5000&&(t%7000)<2200,hs=NK-.38+((t%7000)/2200)*1.7,flip=t/650|0;
   for(let k=0;k<ci.length;k++){const i=ci[k];if(i<0)continue;
-    let lum=LS[k]/LC[k]*(.72+.28*Math.min(1,Math.max(0,zb[k]+.55)));
+    let lum=LS[k]/LC[k]*(.86+.14*Math.min(1,Math.max(0,zb[k]+.55)));
     /* el borde de cada pétalo se dibuja claro sobre el cuerpo más oscuro: así aparece la espiral de la rosa */
-    if(RMA[i]!==undefined&&(PT[i]==0||PT[i]==1)){lum=RC[k]?.62+.45*lum:lum*.62}
+    if(RMA[i]!==undefined&&(PT[i]==0||PT[i]==1)){lum=RC[k]?.8+.3*lum:lum*.85}
     /* contorno: si una celda vecina está más cerca y es otro pétalo, otra flor u otra pieza, esta queda en sombra: así se lee cada capa */
     const z0=zb[k],ob=OBJ[i],pq=PQA[i];let edge=false;
     for(let n=0;n<4&&!edge;n++){const kk=k+NB[n],j=ci[kk];if(!(j>=0))continue;const dz=zb[kk]-z0;if(dz>DZMIN)edge=OBJ[j]!=ob||Math.abs(PQA[j]-pq)>=3||dz>JUMP}
-    if(edge)lum*=.15;
-    if(PT[i]==3)lum*=.62;if(lum>1)lum=1;
+    if(edge)lum*=.16;
+    if(PT[i]==3)lum*=.8;lum=Math.pow(lum,.8);if(lum>1)lum=1;
     let p=PT[i],ch;
     if(pulseOn&&p!=3&&Math.abs(Y[i]-hs)<.022){p=7;lum=1}
     const ramp=RAMP[p];
